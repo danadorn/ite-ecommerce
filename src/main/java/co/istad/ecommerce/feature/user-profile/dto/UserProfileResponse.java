@@ -13,6 +13,6 @@ public record UserProfileResponse(
         String gender,
         String address,
         String biography,
-        String avatar
+        String profilePicture
 ) {
 }

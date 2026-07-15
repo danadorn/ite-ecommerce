@@ -74,6 +74,7 @@ import co.istad.ecommerce.feature.Order.dto.CreateOrderRequest;
 import co.istad.ecommerce.feature.Order.dto.OrderResponse;
 import co.istad.ecommerce.feature.Product.Product;
 import co.istad.ecommerce.feature.Product.ProductRepository;
+import co.istad.ecommerce.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -125,8 +126,8 @@ public class OrderServiceImpl implements OrderService {
         }
 
 
-
-        order.setCustomerId("ISTAD");
+        // security from SecurityUtils
+        order.setCustomerId(SecurityUtils.extractUserId());
 
         order.setOrderLines(orderLines);
         order.setOrderedAt(LocalDateTime.now());

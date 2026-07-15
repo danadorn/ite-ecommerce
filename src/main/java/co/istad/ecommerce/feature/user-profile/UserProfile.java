@@ -10,19 +10,16 @@ import lombok.Setter;
 
 import java.security.PrivateKey;
 
-@Setter
 @Getter
+@Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "user_profiles")
 public class UserProfile {
-
     @Id
-    private String userId; // subject access token from keycloak
+    private String userId; // From Keycloak
     private String gender;
     private String biography;
     private String address;
-    private String avatar;
-
-
+    private String profilePicture;
 }
